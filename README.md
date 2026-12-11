@@ -20,8 +20,10 @@ subscribed to it. Clone it, copy a directory out of it by hand, or point
 | --- | --- | --- |
 | `skills/<name>/` | a `SKILL.md`, plus the `references/` and `scripts/` it reads | akit, `npx skills add`, any harness reading `.agents/skills/` |
 | `rules/<name>.md` | one instruction that applies without being opened | akit |
+| `mcp/<name>/` | an MCP server, as one `uv run --script` file with its README | nothing yet; register it with your harness by hand |
 
-`agents/` arrives with the first agent definition.
+`agents/` arrives with the first agent definition. akit does not distribute MCP
+servers yet, so each one's README says how to register it.
 
 ## Working on it
 

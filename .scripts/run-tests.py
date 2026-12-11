@@ -29,11 +29,12 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EXTRACT_DEPS = REPO_ROOT / ".scripts" / "extract-deps.py"
 
-# Both trees are scanned, because the tests import from both: a test of a skill's
-# script needs that skill's dependencies, and a test of a guard under .scripts/
-# needs the guard's. Nothing here has a lockfile, so a PEP 723 header is the only
-# place either of them says what it needs.
-SCANNED = (REPO_ROOT / "skills", REPO_ROOT / ".scripts")
+# Every tree with Python in it is scanned, because the tests import from each: a
+# test of a skill's script needs that skill's dependencies, a test of an MCP
+# server needs the server's, and a test of a guard under .scripts/ needs the
+# guard's. Nothing here has a lockfile, so a PEP 723 header is the only place any
+# of them says what it needs.
+SCANNED = (REPO_ROOT / "skills", REPO_ROOT / "mcp", REPO_ROOT / ".scripts")
 
 
 def script_dependencies() -> list[str]:

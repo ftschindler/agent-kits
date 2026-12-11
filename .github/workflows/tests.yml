@@ -52,6 +52,7 @@ jobs:
         cache-dependency-glob: |
           .scripts/*.py
           skills/*/scripts/*
+          mcp/*/*.py
 
     - name: Refuse a checkout whose symlinks did not survive
       # A Windows runner clones without `core.symlinks`, so a committed symlink
@@ -87,6 +88,7 @@ jobs:
         cache-dependency-glob: |
           .scripts/*.py
           skills/*/scripts/*
+          mcp/*/*.py
 
     - name: Run support script tests
       run: uv run .scripts/run-tests.py scripts
