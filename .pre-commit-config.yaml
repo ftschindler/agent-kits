@@ -138,7 +138,7 @@ repos:
     name: support script tests
     entry: uv run .scripts/run-tests.py scripts -q
     language: system
-    files: ^(\.scripts/.*\.py|tests/.*\.py)$
+    files: ^(\.scripts/.*\.py|mcp/.*\.py|tests/.*\.py)$
     pass_filenames: false
 
   # Every committed part must be one akit can actually find and load. A

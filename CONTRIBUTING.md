@@ -70,6 +70,18 @@ GitHub Copilot's `.github/instructions/` attaches a file by matching its
 `description` or its `applyTo` glob, so a rule without one is discovered and then
 never loaded - which looks exactly like a rule that is being ignored.
 
+### An MCP server
+
+```text
+mcp/<name>/
+  <name>.py     # one `uv run --script` file, the server and a CLI for humans
+  README.md     # what it does, and how to register it with a harness
+```
+
+akit does not render MCP servers yet, so the README carries the registration
+snippet. Its tests live in `tests/` beside the others, and its PEP 723 header is
+collected the same way as a skill's.
+
 ### Python beside a skill
 
 A script carries its own dependencies in a
